@@ -1,12 +1,16 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 import symbolOn from './assets/pictures/symbol-on.png'
 import symbolOff from './assets/pictures/symbol-off.png'
+import React, {useState} from 'react'
 
 export default function App() {
-  let isActive = true
+  const [isActive, setIsActive] = useState(false)
 
   function handleSymbol(){
-    isActive = !isActive
+    setIsActive((oldValue:boolean) => {
+      return !oldValue
+    })
+    
   }
   return (
     <View style={isActive ? styles.containerOn : styles.containerOff}>
